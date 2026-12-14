@@ -51,7 +51,7 @@
     :alt: Issue Tracker
 
 The MoaceanParcels package (:kbd:`moacean_parcels`) contains shared kernels
-and other code for OceanParcels developed by the UBC-MOAD group.
+and other code for Parcels developed by the UBC-MOAD group.
 
 
 .. _MoaceanParcelsPythonVersions:
@@ -203,11 +203,13 @@ The output looks something like:
     Writing evaluated template result to /media/doug/warehouse/MOAD/MoaceanParcels/docs/_build/html/_static/nbsphinx-code-cells.css
     loading intersphinx inventory 'moaddocs' from https://ubc-moad-docs.readthedocs.io/en/latest/objects.inv ...
     loading intersphinx inventory 'numpy' from https://numpy.org/doc/stable/objects.inv ...
-    loading intersphinx inventory 'oceanparcels' from https://docs.oceanparcels.org/en/latest/objects.inv ...
+    loading intersphinx inventory 'parcels' from https://docs.parcels-code.org/en/latest/objects.inv ...
     building [mo]: targets for 0 po files that are out of date
     writing output...
     building [html]: targets for 11 source files that are out of date
     updating environment: [new config] 11 added, 0 changed, 0 removed
+    /home/doug/miniforge3/envs/moacean-parcels/lib/python3.13/site-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+    _validate(nbdict, ref, version, version_minor, relax_add_props)
     reading sources... [100%] pkg_development
     looking for now-outdated files... none found
     pickling environment... done
@@ -215,9 +217,9 @@ The output looks something like:
     preparing documents... done
     copying assets...
     copying static files...
-    Writing evaluated template result to /media/doug/warehouse/MOAD/MoaceanParcels/docs/_build/html/_static/language_data.js
-    Writing evaluated template result to /media/doug/warehouse/MOAD/MoaceanParcels/docs/_build/html/_static/documentation_options.js
     Writing evaluated template result to /media/doug/warehouse/MOAD/MoaceanParcels/docs/_build/html/_static/basic.css
+    Writing evaluated template result to /media/doug/warehouse/MOAD/MoaceanParcels/docs/_build/html/_static/documentation_options.js
+    Writing evaluated template result to /media/doug/warehouse/MOAD/MoaceanParcels/docs/_build/html/_static/language_data.js
     Writing evaluated template result to /media/doug/warehouse/MOAD/MoaceanParcels/docs/_build/html/_static/js/versions.js
     copying static files: done
     copying extra files...
@@ -275,17 +277,15 @@ The output looks something like:
 
 .. code-block:: text
 
-    Removing everything under '_build'...
     Running Sphinx v8.1.3
     loading translations [en]... done
     making output directory... done
-    loading intersphinx inventory 'moaddocs' from https://ubc-moad-docs.readthedocs.io/en/latest/objects.inv ...
-    loading intersphinx inventory 'numpy' from https://numpy.org/doc/stable/objects.inv ...
-    loading intersphinx inventory 'oceanparcels' from https://docs.oceanparcels.org/en/latest/objects.inv ...
+    loading pickled environment... The configuration has changed (4 options: 'html_permalinks_icon', 'jquery_use_sri', 'nbsphinx_requirejs_options', 'nbsphinx_requirejs_path')
+    done
     building [mo]: targets for 0 po files that are out of date
     writing output...
     building [linkcheck]: targets for 11 source files that are out of date
-    updating environment: [new config] 11 added, 0 changed, 0 removed
+    updating environment: 0 added, 1 changed, 0 removed
     reading sources... [100%] pkg_development
     looking for now-outdated files... none found
     pickling environment... done
@@ -295,53 +295,50 @@ The output looks something like:
     copying assets: done
     writing output... [100%] pkg_development
 
-    ( pkg_development: line  355) ok        https://coverage.readthedocs.io/en/latest/
-    (    installation: line   71) ok        https://docs.conda.io/en/latest/
     (    installation: line   27) ok        https://docs.conda.io/projects/conda/en/latest/
-    (    installation: line   60) ok        https://docs.github.com/en/authentication/connecting-to-github-with-ssh
-    (    installation: line   71) ok        https://docs.conda.io/en/latest/miniconda.html
+    ( pkg_development: line  380) ok        https://coverage.readthedocs.io/en/latest/
     ( pkg_development: line   22) ok        https://black.readthedocs.io/en/stable/
-    ( pkg_development: line  335) ok        https://docs.pytest.org/en/latest/
-    (kernels/kernel_functions: line   44) ok        https://docs.oceanparcels.org/en/latest/reference/particles.html#parcels.particle.JITParticle
-    (kernels/add_kernel_howto: line  147) ok        https://docs.oceanparcels.org/en/latest/examples/tutorial_jit_vs_scipy.html
+    (    installation: line   69) ok        https://docs.conda.io/en/latest/
+    (    installation: line   69) ok        https://docs.conda.io/en/latest/miniconda.html
+    (    installation: line   58) ok        https://docs.github.com/en/authentication/connecting-to-github-with-ssh
+    ( pkg_development: line  417) ok        https://git-scm.com/
     ( pkg_development: line   22) ok        https://docs.python.org/3.13/
-    (kernels/kernel_functions: line   44) ok        https://docs.oceanparcels.org/en/latest/reference/fields.html#parcels.fieldset.FieldSet
-    ( pkg_development: line  392) ok        https://git-scm.com/
-    (kernels/kernel_functions: line   56) ok        https://docs.oceanparcels.org/en/latest/reference/misc.html#module-parcels.tools.statuscodes
+    ( pkg_development: line  360) ok        https://docs.pytest.org/en/latest/
+    (kernels/add_kernel_howto: line  147)   https://docs.oceanparcels.org/en/latest/examples/tutorial_jit_vs_scipy.html
     ( pkg_development: line   46) ok        https://github.com/UBC-MOAD/MoaceanParcels/actions/workflows/codeql-analysis.yaml/badge.svg
-    ( pkg_development: line   22) ok        https://github.com/UBC-MOAD/MoaceanParcels/actions?query=workflow%3Acodeql-analysis
     (    installation: line   23) ok        https://github.com/UBC-MOAD/MoaceanParcels
-    ( pkg_development: line   22) ok        https://github.com/UBC-MOAD/MoaceanParcels/issues
     ( pkg_development: line   43) ok        https://github.com/UBC-MOAD/MoaceanParcels/workflows/sphinx-linkcheck/badge.svg
+    ( pkg_development: line   22) ok        https://github.com/UBC-MOAD/MoaceanParcels/actions?query=workflow%3Acodeql-analysis
+    ( pkg_development: line   22) ok        https://github.com/UBC-MOAD/MoaceanParcels/issues
     ( pkg_development: line   37) ok        https://img.shields.io/badge/code%20style-black-000000.svg
-    (           index: line   46) ok        https://img.shields.io/badge/license-Apache%202-cb2533.svg
-    ( pkg_development: line   34) ok        https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white
-    (    installation: line   42) ok        https://img.shields.io/badge/version%20control-git-blue.svg?logo=github
-    ( pkg_development: line  403) ok        https://img.shields.io/github/issues/MIDOSS/WWatch3-Cmd?logo=github
+    ( pkg_development: line  350) ok        https://github.com/UBC-MOAD/MoaceanParcels/actions?query=workflow=sphinx-linkcheck
     ( pkg_development: line   28) ok        https://img.shields.io/badge/Python-3.13-blue?logo=python&label=Python&logoColor=gold
-    ( pkg_development: line   49) ok        https://img.shields.io/github/issues/UBC-MOAD/MoaceanParcels?logo=github
-    (kernels/add_kernel_howto: line  388) ok        https://moaceanparcels.readthedocs.io/en/latest/
-    (kernels/add_kernel_howto: line  405) ok        https://nbsphinx.readthedocs.io/en/latest/
-    ( pkg_development: line  325) ok        https://github.com/UBC-MOAD/MoaceanParcels/actions?query=workflow=sphinx-linkcheck
+    ( pkg_development: line   34) ok        https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white
+    (           index: line   46) ok        https://img.shields.io/badge/license-Apache%202-cb2533.svg
     ( pkg_development: line   22) ok        https://github.com/pre-commit/pre-commit
-    (kernels/kernel_functions: line   44) ok        https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64
-    (           index: line   21) ok        https://oceanparcels.org/
     ( pkg_development: line   22) ok        https://github.com/UBC-MOAD/MoaceanParcels/actions?query=workflow:sphinx-linkcheck
+    (kernels/add_kernel_howto: line  388) ok        https://moaceanparcels.readthedocs.io/en/latest/
+    ( pkg_development: line  428) ok        https://img.shields.io/github/issues/MIDOSS/WWatch3-Cmd?logo=github
+    ( pkg_development: line   49) ok        https://img.shields.io/github/issues/UBC-MOAD/MoaceanParcels?logo=github
+    (kernels/add_kernel_howto: line   65) ok        https://parcels-code.org/
+    (           index: line   21) ok        https://parcels-code.org
     (kernels/add_kernel_howto: line   78) ok        https://peps.python.org/pep-0008/
-    ( pkg_development: line  355) ok        https://pytest-cov.readthedocs.io/en/latest/
-    (    installation: line  129) ok        https://pip.pypa.io/en/stable/topics/local-project-installs/#editable-installs
+    (kernels/add_kernel_howto: line  405) ok        https://nbsphinx.readthedocs.io/en/latest/
     (    installation: line   31) ok        https://pip.pypa.io/en/stable/cli/pip_install/#editable-installs
-    (    installation: line   60) ok        https://ubc-moad-docs.readthedocs.io/en/latest/ssh_access.html#copyyourpublicsshkeytogithub
-    (    installation: line   60) ok        https://ubc-moad-docs.readthedocs.io/en/latest/ssh_access.html#secureremoteaccess
-    (           index: line   44) ok        https://www.apache.org/licenses/LICENSE-2.0
-    ( pkg_development: line   66) ok        https://www.python.org/
-    ( pkg_development: line   40) ok        https://readthedocs.org/projects/MoaceanParcels/badge/?version=latest
+    (kernels/kernel_functions: line   44) ok        https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64
+    (    installation: line  127) ok        https://pip.pypa.io/en/stable/topics/local-project-installs/#editable-installs
+    ( pkg_development: line  380) ok        https://pytest-cov.readthedocs.io/en/latest/
+    ( pkg_development: line   40) redirect  https://readthedocs.org/projects/MoaceanParcels/badge/?version=latest - temporarily to https://app.readthedocs.org/projects/moaceanparcels/badge/?version=latest
     ( pkg_development: line  149) ok        https://pre-commit.com/
-    ( pkg_development: line  175) ok        https://readthedocs.org/projects/moaceanparcels/badge/?version=latest
-    ( pkg_development: line  179) ok        https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html
+    (    installation: line   42) ok        https://img.shields.io/badge/version%20control-git-blue.svg?logo=github
+    (    installation: line   58) ok        https://ubc-moad-docs.readthedocs.io/en/latest/ssh_access.html#copyyourpublicsshkeytogithub
+    (    installation: line   58) ok        https://ubc-moad-docs.readthedocs.io/en/latest/ssh_access.html#secureremoteaccess
+    ( pkg_development: line   66) ok        https://www.python.org/
+    ( pkg_development: line  175) redirect  https://readthedocs.org/projects/moaceanparcels/badge/?version=latest - temporarily to https://app.readthedocs.org/projects/moaceanparcels/badge/?version=latest
     ( pkg_development: line  179) ok        https://www.sphinx-doc.org/en/master/
     (kernels/add_kernel_howto: line  360) ok        https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html
-    build succeeded.
+    ( pkg_development: line  179) ok        https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html
+    (           index: line   44) ok        https://www.apache.org/licenses/LICENSE-2.0
 
     Look for any errors in the above output or in _build/linkcheck/output.txt
 
@@ -440,7 +437,7 @@ License
     :target: https://www.apache.org/licenses/LICENSE-2.0
     :alt: Licensed under the Apache License, Version 2.0
 
-The code and documentation of the MOAD OceanParcels kernels and utilities project
+The code and documentation of the MOAD Parcels kernels and utilities project
 are copyright 2021 – present by UBC EOAS MOAD Group and The University of British Columbia.
 
 They are licensed under the Apache License, Version 2.0.

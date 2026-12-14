@@ -91,7 +91,7 @@ All of the dependencies above the
 
     # For code style & repo QA
 
-line are required to use :kbd:`MoaceanParcels` with :kbd:`OceanParcels`.
+line are required to use :kbd:`MoaceanParcels` with :kbd:`Parcels`.
 Put them and any other packages you want in your environment file.
 
 The dependencies below that line are required for various parts of

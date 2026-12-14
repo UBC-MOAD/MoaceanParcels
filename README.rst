@@ -1,6 +1,6 @@
-***************************************
-MOAD OceanParcels Kernels and Utilities
-***************************************
+**********************************
+MOAD Parcels Kernels and Utilities
+**********************************
 
 .. image:: https://img.shields.io/badge/license-Apache%202-cb2533.svg
     :target: https://www.apache.org/licenses/LICENSE-2.0
@@ -30,7 +30,7 @@ MOAD OceanParcels Kernels and Utilities
     :target: https://github.com/UBC-MOAD/MoaceanParcels/issues
     :alt: Issue Tracker
 
-Shared kernels and other code for OceanParcels developed by the UBC-MOAD group.
+Shared kernels and other code for Parcels developed by the UBC-MOAD group.
 
 The documentation for this package is contained in the ``docs/`` directory,
 and it is rendered at https://moaceanparcels.readthedocs.io/en/latest/.
@@ -43,7 +43,7 @@ License
     :target: https://www.apache.org/licenses/LICENSE-2.0
     :alt: Licensed under the Apache License, Version 2.0
 
-The code and documentation of the MOAD OceanParcels kernels and utilities project
+The code and documentation of the MOAD Parcels kernels and utilities project
 are copyright 2021 – present by UBC EOAS MOAD Group and The University of British Columbia.
 
 They are licensed under the Apache License, Version 2.0.

@@ -20,9 +20,9 @@ MoaceanParcels Documentation
 
 This is the documentation for the :kbd:`MoaceanParcels` Python package.
 :kbd:`MoaceanParcels` contains shared kernels and other code for
-`OceanParcels`_ that has been developed by the UBC-MOAD group.
+`Parcels`_ that has been developed by the UBC-MOAD group.
 
-.. _OceanParcels: https://oceanparcels.org/
+.. _Parcels: https://parcels-code.org
 
 
 .. toctree::
@@ -47,7 +47,7 @@ License
     :target: https://www.apache.org/licenses/LICENSE-2.0
     :alt: Licensed under the Apache License, Version 2.0
 
-The code and documentation of the MOAD OceanParcels kernels and utilities project
+The code and documentation of the MOAD Parcels kernels and utilities project
 are copyright 2021 – present by UBC EOAS MOAD Group and The University of British Columbia.
 
 They are licensed under the Apache License, Version 2.0.

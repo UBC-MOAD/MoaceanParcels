@@ -62,7 +62,7 @@ Conventions
 
 * The name of the kernel module is the same as the name of the kernel function it contains.
 
-* `OceanParcels`_ style is to write kernel function names and particle class names in camel-case
+* `Parcels`_ style is to write kernel function names and particle class names in camel-case
   (capitalized words jammed together with no spaces).
   Examples:
 
@@ -73,7 +73,7 @@ Conventions
   * :py:class:`JITParticle`
   * :py:class:`VectorParticle`
 
-  .. _OceanParcels: https://oceanparcels.org/
+  .. _Parcels: https://parcels-code.org/
 
   Note that this is different to the usual Python convention of using snake-case
   (lower case words separated by underscores)
@@ -82,7 +82,7 @@ Conventions
   one of the principle of the `Python style guide`_ is the consistency within
   a project is important.
   So,
-  we adopt the OceanParcels style in this package.
+  we adopt the Parcels style in this package.
 
   .. _Python style guide: https://peps.python.org/pep-0008/
 
@@ -125,7 +125,7 @@ kernel function must accept exactly three arguments.
 The conventional names of those arguments are :kbd:`article, fieldset, time`.
 
 As noted above,
-the `OceanParcels`_ style is to write kernel function names in camel-case
+the `Parcels`_ style is to write kernel function names in camel-case
 (capitalized words jammed together with no spaces).
 
 
@@ -161,7 +161,7 @@ other than :kbd:`fieldset` and :kbd:`time` to a kernel function operating on
 a particular particle.
 
 As noted above,
-Python and `OceanParcels`_ style is to write particle class names in camel-case
+Python and `Parcels`_ style is to write particle class names in camel-case
 (capitalized words jammed together with no spaces).
 
 
