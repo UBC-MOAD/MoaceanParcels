@@ -30,15 +30,15 @@ the steps you need to follow to add a kernel to this package are:
    Please see :ref:`KernelAndParticleRegistration` for details.
 
 #. Add your kernel function and particle class to the automatic documentation generator in the
-   :file:`MoaceanParcels/docs/kernel_functions.rst` file.
+   :file:`MoaceanParcels/docs/kernels/kernel_functions.rst` file.
    Please see :ref:`KernelAndParticleAutoDoc` for details.
 
-#. Add a notebook that explain the design of your kernel function and particle class to the
+#. Add a notebook that explains the design of your kernel function and particle class to the
    :file:`MoaceanParcels/docs/kernels/kernel_example_notebooks/particle_behaviour_kernels/`
-   directory and :file:`index.html` file therein,
+   directory and :file:`index.rst` file therein,
    or the
    :file:`MoaceanParcels/docs/kernels/kernel_example_notebooks/recovery_kernels/` directory
-   and :file:`index.html` file.
+   and :file:`index.rst` file.
    Please see :ref:`KernelExampleNotebooks` for details.
 
 The details of what to do and how to do it for each of those steps are provided in the sections
@@ -50,7 +50,7 @@ below:
 Kernel Modules
 ==============
 
-A kernel module is a :kbd:`.py` file that contains code of your kernel function,
+A kernel module is a :kbd:`.py` file that contains the code of your kernel function,
 and an associated particle class (if applicable).
 
 Conventions
@@ -69,9 +69,7 @@ Conventions
   * :py:func:`AdvectionRK4`
   * :py:func:`AdvectionDiffusionM1`
   * :py:func:`DeleteParticle`
-  * :py:class:`ScipyParticle`
-  * :py:class:`JITParticle`
-  * :py:class:`VectorParticle`
+  * :py:class:`ParticleClass`
 
   .. _Parcels: https://parcels-code.org/
 
@@ -79,7 +77,7 @@ Conventions
   (lower case words separated by underscores)
   for function and module names and camel-case for class names.
   However,
-  one of the principle of the `Python style guide`_ is the consistency within
+  one of the principles of the `Python style guide`_ is that consistency within
   a project is important.
   So,
   we adopt the Parcels style in this package.
@@ -88,7 +86,7 @@ Conventions
 
 
 Copyright Notice
------------------
+----------------
 
 Please include this copyright notice in a comment block at the top of your module:
 
@@ -116,13 +114,18 @@ Kernel Function Signature
 
 Kernel function definition statements *must* be like:
 
-.. code-block::
+.. code-block:: python
 
-   def KernelName(particle, fieldset, time):
+   def KernelName(particles, fieldset):
 
 That is,
-kernel function must accept exactly three arguments.
-The conventional names of those arguments are :kbd:`article, fieldset, time`.
+a Parcels v4 kernel function must accept exactly two arguments.
+The conventional names of those arguments are :kbd:`particles, fieldset`.
+In Parcels v4, kernels operate over vectorized particle arrays (`particles`),
+and the current particle timestamps are accessed via :py:attr:`particles.time`
+rather than a separate :kbd:`time` parameter.
+See the `Parcels conceptual workflow`_ and `Kernel loop`_ guides for details on how
+kernels interact with :py:class:`parcels.ParticleSet` and :py:class:`parcels.FieldSet`.
 
 As noted above,
 the `Parcels`_ style is to write kernel function names in camel-case
@@ -132,33 +135,32 @@ the `Parcels`_ style is to write kernel function names in camel-case
 Particle Class Sub-classing
 ---------------------------
 
-Particle classes must sub-class either :py:class:`parcels.ScipyParticle`:
+When a kernel requires custom particle attributes beyond the defaults provided by
+:py:class:`parcels.Particle`,
+define a particle class by sub-classing :py:class:`parcels.ParticleClass`
+(or :py:class:`parcels.Particle`) and declaring attributes with :py:class:`parcels.Variable`:
 
 .. code-block:: python
 
-   class VectorParticle(ScipyParticle):
+   from parcels import ParticleClass, Variable
 
-or :py:class:`parcels.JITParticle`:
 
-.. code-block:: python
+   class VectorParticle(ParticleClass):
+       u_vel = Variable("u_vel", dtype=np.float32, initial=0.0)
+       v_vel = Variable("v_vel", dtype=np.float32, initial=0.0)
 
-   class VectorParticle(JITParticle):
+In Parcels v4, Just-In-Time (JIT) compilation was removed in favor of
+:py:class:`parcels.ParticleClass` and :py:class:`parcels.Particle`
+(`xarray`- and `uxarray`-backed execution without separate `JITParticle` and
+`ScipyParticle` compilation modes). This allows kernels to call functions and use
+:kbd:`numpy` or :kbd:`scipy` methods directly while keeping the codebase simpler
+to debug and maintain. Please see the
+`Parcels v4 philosophy`_ documentation for the rationale behind dropping JIT
+support and how v4 handles particle execution.
 
-Particle classes that sub-class :py:class:`parcels.JITParticle` generally provide
-faster execution.
-Those that sub-class :py:class:`parcels.ScipyParticle` are easier to debug so they are generally
-faster to develop.
-:py:class:`parcels.JITParticle` sub-classes have access to a limited set of Python library modules
-while :py:class:`parcels.ScipyParticle` sub-classes are less limited.
-A good development strategy may be to start with a :py:class:`parcels.ScipyParticle` sub-class
-and then change it to a :py:class:`parcels.JITParticle` once it is debugged and tested.
-Please see the `OceanParcels JIT Particles and Scipy particles tutorial`_ for more details.
-
-.. _OceanParcels JIT Particles and Scipy particles tutorial: https://docs.oceanparcels.org/en/latest/examples/tutorial_jit_vs_scipy.html
-
-Variables defined within particle classes provide the way to pass information
-other than :kbd:`fieldset` and :kbd:`time` to a kernel function operating on
-a particular particle.
+Variables defined on a particle class provide a way to pass particle-level state
+and attributes to a kernel function in addition to :kbd:`fieldset` and
+:py:attr:`particles.time`.
 
 As noted above,
 Python and `Parcels`_ style is to write particle class names in camel-case
@@ -185,34 +187,36 @@ Your docstring should have for parts:
 #. A reference to where the :ref:`example notebook <KernelExampleNotebooks>` for your
    kernel is stored
 
-#. Descriptions and type annotations for the three arguments that the kernel function accepts
+#. Descriptions and type annotations for the two arguments that the kernel function accepts
 
 Here is an example of a complete kernel function docstring:
 
 .. code-block:: python
 
-    """Delete a particle that has been lost during execution
-    of the simulation and print its id number as well as information
-    about where and when it was lost.
+    """Delete particles that have gone out of bounds during execution
+    of the simulation and log their IDs as well as information
+    about where and when they were lost.
 
-    This kernel is intended for use as an error recovery kernel,
-    most likely for the
-    :py:exc:`parcels.tools.statuscodes.OutOfBoundsError` or
-    :py:exc:`parcels.tools.statuscodes.ThroughSurfaceError`
-    error conditions.
+    This kernel is intended for use as a status handling kernel
+    for :py:attr:`parcels.StatusCode.ErrorOutOfBounds` or
+    :py:attr:`parcels.StatusCode.ErrorThroughSurface` conditions.
 
     Example usage:
 
     .. code-block:: python
 
+        from parcels import StatusCode
         from moacean_parcels.kernels import DeleteParticle
 
         # ...
 
+        def HandleOutOfBounds(particles, fieldset):
+            out_of_bounds = particles.state == StatusCode.ErrorOutOfBounds
+            if np.any(out_of_bounds):
+                DeleteParticle(particles[out_of_bounds], fieldset)
+
         pset.execute(
-            kernels,
-            # ...
-            recovery={ErrorCode.ErrorOutOfBounds: DeleteParticle},
+            [AdvectionRK4, HandleOutOfBounds],
             # ...
         )
 
@@ -220,15 +224,11 @@ Here is an example of a complete kernel function docstring:
     please see the example notebook for this kernel in the
     :ref:`RecoveryKernelExampleNotebooks` section.
 
-    :param particle: Particle that has gone out of bounds.
-    :type particle: :py:class:`parcels.particle.JITParticle` or
-                    :py:class:`parcels.particle.ScipyInteractionParticle`
+    :param particles: Particles being advected or evaluated by the kernel.
+    :type particles: :py:class:`parcels.ParticleSet`
 
-    :param fieldset: Hydrodynamic fields that is moving the particle.
-    :type fieldset: :py:class:`parcels.fieldset.FieldSet`
-
-    :param time: Current time of the particle.
-    :type time: :py:attr:`numpy.float64`
+    :param fieldset: Hydrodynamic fields that are moving the particles.
+    :type fieldset: :py:class:`parcels.FieldSet`
     """
 
 .. important:: Indentation is important in docstrings, the same way it is in Python code.
@@ -239,42 +239,44 @@ Breaking that down into the four parts:
 
    .. code-block:: restructuredtext
 
-      """Delete a particle that has been lost during execution
-      of the simulation and print its id number as well as information
-      about where and when it was lost.
+      """Delete particles that have gone out of bounds during execution
+      of the simulation and log their IDs as well as information
+      about where and when they were lost.
 
-      This kernel is intended for use as an error recovery kernel,
-      most likely for the
-      :py:exc:`parcels.tools.statuscodes.OutOfBoundsError` or
-      :py:exc:`parcels.tools.statuscodes.ThroughSurfaceError`
-      error conditions.
+      This kernel is intended for use as a status handling kernel
+      for :py:attr:`parcels.StatusCode.ErrorOutOfBounds` or
+      :py:attr:`parcels.StatusCode.ErrorThroughSurface` conditions.
 
    This is mostly free text,
-   though recovery kernels should probably make reference to the exceptions
-   that they provide recovery for as shown here.
+   though recovery kernels should make reference to the
+   :py:class:`parcels.StatusCode` states that they handle as shown here.
 
-#.  The code example of how to use the kernel is mostly a Sphinx :kbd:`code-block` directive
-    containing the example code.
-    Ellipses in the code block must be marked as comments so that the block is valid Python.
-    In the example above,
-    the code example part is:
+#. The code example of how to use the kernel is a Sphinx :kbd:`code-block` directive
+   containing the example code.
+   Ellipses in the code block must be marked as comments so that the block is valid Python.
+   In the example above,
+   the code example part is:
 
-    .. code-block:: restructuredtext
+   .. code-block:: restructuredtext
 
-         Example usage:
+        Example usage:
 
-         .. code-block:: python
+        .. code-block:: python
 
-            from moacean_parcels.kernels import DeleteParticle
+           from parcels import StatusCode
+           from moacean_parcels.kernels import DeleteParticle
 
-            # ...
+           # ...
 
-            pset.execute(
-                kernels,
-                # ...
-                recovery={ErrorCode.ErrorOutOfBounds: DeleteParticle},
-                # ...
-            )
+           def HandleOutOfBounds(particles, fieldset):
+               out_of_bounds = particles.state == StatusCode.ErrorOutOfBounds
+               if np.any(out_of_bounds):
+                   DeleteParticle(particles[out_of_bounds], fieldset)
+
+           pset.execute(
+               [AdvectionRK4, HandleOutOfBounds],
+               # ...
+           )
 
 #. The reference to where the :ref:`example notebook <KernelExampleNotebooks>` for your
    kernel is stored can be pretty much verbatim:
@@ -289,26 +291,16 @@ Breaking that down into the four parts:
    change the reference label to :kbd:`ParticleBehaviourKernelExampleNotebooks`.
 
 #. You can copy and paste the following for the descriptions and type annotations
-   of the three arguments that the kernel function accepts:
+   of the two arguments that the kernel function accepts:
 
    .. code-block:: restructuredtext
 
-      :param particle: Particle that has gone out of bounds.
-      :type particle: :py:class:`parcels.particle.JITParticle` or
-                      :py:class:`parcels.particle.ScipyInteractionParticle`
+      :param particles: Particles being advected or evaluated by the kernel.
+      :type particles: :py:class:`parcels.ParticleSet`
 
-      :param fieldset: Hydrodynamic fields that is moving the particle.
-      :type fieldset: :py:class:`parcels.fieldset.FieldSet`
-
-      :param time: Current time of the particle.
-      :type time: :py:attr:`numpy.float64`
+      :param fieldset: Hydrodynamic fields that are moving the particles.
+      :type fieldset: :py:class:`parcels.FieldSet`
       """
-
-
-Particle Class Documentation
-----------------------------
-
-Coming soon...
 
 
 .. _KernelAndParticleRegistration:
@@ -318,9 +310,9 @@ Kernel Function and Particle Class Registration
 
 One of the design goals of this package is to enable kernel functions and particle classes
 to be imported from it using clean,
-intuitive import statement like:
+intuitive import statements like:
 
-.. code-block::  python
+.. code-block:: python
 
    from moacean_parcels.kernels import DeleteParticle
 
@@ -334,18 +326,18 @@ The :py:func:`moacean_parcels.kernels.DeleteParticle` function is registered wit
 
    from .DeleteParticle import DeleteParticle
 
-That line is using Python relative import syntax to import the function called
+That line uses Python relative import syntax to import the function called
 :py:func:`~moacean_parcels.kernels.DeleteParticle` from the module called
 :py:mod:`moacean_parcels.kernels.DeleteParticle` in the
 :file:`MoaceanParcels/moacean_parcels/kernels/` directory.
-It has the effect of putting the :py:func:`~moacean_parcels.kernels.DeleteParticle` function into
-the :py:obj:`moacean_parcels.kernels` namespace so that import statement like:
+It puts the :py:func:`~moacean_parcels.kernels.DeleteParticle` function into
+the :py:obj:`moacean_parcels.kernels` namespace so that import statements like:
 
-.. code-block::  python
+.. code-block:: python
 
    from moacean_parcels.kernels import DeleteParticle
 
-just work.
+work cleanly.
 
 If you have defined a particle class in your kernel module,
 it also needs to have a registration line in the
@@ -357,12 +349,12 @@ it also needs to have a registration line in the
 Kernel Function and Particle Class Auto-Documentation
 =====================================================
 
-We use the `Sphinx autodoc extension`_ pull the documentation for kernel functions
+We use the `Sphinx autodoc extension`_ to pull the documentation for kernel functions
 and particle classes from the code docstrings.
 
 .. _Sphinx autodoc extension: https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html
 
-Provided that you have followed the instruction in the :ref:`KernelModules` section about writing
+Provided that you have followed the instructions in the :ref:`KernelModules` section about writing
 your docstrings,
 adding the documentation of your code to the :ref:`MOAD-KernelFunctions` section is a simple matter
 of adding a title and an :kbd:`autofunction` directive to the appropriate section of the
@@ -381,7 +373,7 @@ For a particle class:
 * use :kbd:`:py:class:` in the title
 * use the :kbd:`autoclass` directive
 
-Please ensure the the underline below your title is at least as long as the title.
+Please ensure the underline below your title is at least as long as the title.
 It can be longer,
 but Sphinx will complain if it is shorter.
 
@@ -438,9 +430,14 @@ To add your notebook to this documentation:
    .. code-block:: restructuredtext
 
       .. toctree::
-      :caption: Contents:
+         :caption: Contents:
 
-      DeleteParticle-example.ipynb
+         DeleteParticle-example.ipynb
 
-   The title in the first cell of your notebook will be used as the section title in docs
+   The title in the first cell of your notebook will be used as the section title in the docs
    table of contents.
+
+
+.. _Parcels v4 philosophy: https://docs.parcels-code.org/en/latest/development/v4_philosophy.html
+.. _Parcels conceptual workflow: https://docs.parcels-code.org/en/latest/user_guide/gettingstarted_concepts.html
+.. _Kernel loop: https://docs.parcels-code.org/en/latest/user_guide/kernels_loopexplanation.html
